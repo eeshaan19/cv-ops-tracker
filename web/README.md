@@ -3,7 +3,7 @@
 One place for every computer vision model: versions, training data, evaluations, deployments,
 retraining requests and cycles, SKU coverage, and the monthly digest.
 
-Design notes: [../docs/ARCHITECTURE.md](../docs/ARCHITECTURE.md).
+Design notes: [../docs/ARCHITECTURE.md](../docs/ARCHITECTURE.md). Deploying: [DEPLOY.md](DEPLOY.md).
 
 ## Run it locally
 
@@ -96,10 +96,11 @@ Serve over HTTPS. Sample data is never loaded in production.
 
 ```powershell
 npm run test:security
+npm run test:security:pg
 ```
 
-Runs 51 checks of roles, database row security, the audit log and sign-in against a throwaway
-database. Also: `npx tsc --noEmit`, `npm run lint`, `npm run build`.
+Runs 66 checks of roles, database row security, the audit log and sign-in against a throwaway
+database. The `:pg` variant runs them over the real Postgres protocol as a non-superuser, like on Supabase. Also: `npx tsc --noEmit`, `npm run lint`, `npm run build`.
 
 ## Monthly digest
 
