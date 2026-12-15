@@ -1,0 +1,116 @@
+@import "tailwindcss";
+
+/* Colour tokens. Every component uses these names, so dark mode only swaps values here. */
+@theme {
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: ui-monospace, "Cascadia Code", "SF Mono", Consolas, monospace;
+
+  --color-page: #f6f6f7;
+  --color-surface: #ffffff;
+  --color-sunken: #f1f1f3;
+  --color-hover: #f7f7f9;
+  --color-head: #fafafb;
+  --color-line: #e5e5e8;
+  --color-line-strong: #d1d1d6;
+  --color-ink: #18181b;
+  --color-ink-2: #4b4b54;
+  --color-ink-3: #6d6d77;
+  --color-on-ink: #ffffff;
+  --color-ink-hover: #2c2c31;
+  --color-accent: #1f6bc4;
+  --color-accent-soft: #e9f1fc;
+
+  --color-good: #0a7d1f;
+  --color-good-soft: #e8f6ea;
+  --color-warn: #9a6100;
+  --color-warn-soft: #fdf4e1;
+  --color-warn-line: #f3dca8;
+  --color-warn-ink: #7a5200;
+  --color-warn-bar: #f2a600;
+  --color-sample: #fffaf0;
+  --color-bad: #c42f30;
+  --color-bad-soft: #fcebea;
+  --color-bad-line: #f3c4c4;
+  --color-info: #1f6bc4;
+  --color-info-soft: #e9f1fc;
+  --color-violet: #5a3fd1;
+  --color-violet-soft: #f0edfd;
+}
+
+:root.dark {
+  color-scheme: dark;
+  --color-page: #0e0e10;
+  --color-surface: #18181b;
+  --color-sunken: #202024;
+  --color-hover: #1f1f23;
+  --color-head: #141417;
+  --color-line: #2b2b30;
+  --color-line-strong: #3d3d44;
+  --color-ink: #ededf0;
+  --color-ink-2: #b4b4bc;
+  --color-ink-3: #8b8b95;
+  --color-on-ink: #111113;
+  --color-ink-hover: #d4d4d8;
+  --color-accent: #5aa2f2;
+  --color-accent-soft: #15263b;
+
+  --color-good: #53c556;
+  --color-good-soft: #13261a;
+  --color-warn: #e9b44c;
+  --color-warn-soft: #2a2212;
+  --color-warn-line: #4d3c16;
+  --color-warn-ink: #f0c46a;
+  --color-warn-bar: #d28e05;
+  --color-sample: #211b0f;
+  --color-bad: #f07070;
+  --color-bad-soft: #2e1718;
+  --color-bad-line: #552626;
+  --color-info: #5aa2f2;
+  --color-info-soft: #15263b;
+  --color-violet: #9f8ff2;
+  --color-violet-soft: #221e3a;
+}
+
+html,
+body {
+  background: var(--color-page);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  -webkit-font-smoothing: antialiased;
+}
+
+.tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--color-accent) 25%, transparent);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Recharts: recessive axes and grid, themed through the tokens (CSS beats SVG attributes). */
+.recharts-cartesian-axis-tick-value,
+.recharts-text,
+.recharts-label {
+  fill: var(--color-ink-2);
+  font-size: 11px;
+}
+.recharts-cartesian-axis-line {
+  stroke: var(--color-line-strong);
+}
+.recharts-cartesian-grid line {
+  stroke: var(--color-line);
+}
+.recharts-tooltip-cursor {
+  fill: color-mix(in srgb, var(--color-ink) 5%, transparent);
+}
+.recharts-default-tooltip {
+  background: var(--color-surface) !important;
+  border-color: var(--color-line) !important;
+}
